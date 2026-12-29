@@ -15,7 +15,7 @@ export function readSubRip(input, duration) {
   const lines = blocks.map((block, i) => {
     const rows = block.split('\n')
     if (/^\d+$/.test(rows[0].trim())) rows.shift()
-    const match = range.exec(rows.shift().trim())
+    const match = range.exec(rows.shift()?.trim() ?? '')
     if (!match) throw Error('Check the time range of SRT cue ' + (i + 1) + '.')
     const start = seconds(match.slice(1, 5))
     const end = seconds(match.slice(5))

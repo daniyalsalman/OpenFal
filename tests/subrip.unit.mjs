@@ -20,6 +20,7 @@ test('SubRip round-trips millisecond timing, overlapping cues and Unicode', () =
 test('reject invalid files and identify the offending cue before applying any changes', () => {
   const first = '1\n00:00:01,000 --> 00:00:02,000\nFirst\n\n'
   for (const second of [
+    '2',
     'bad timing\nSecond',
     '00:00:01,500 --> 00:00:03,001\nSecond',
     '00:00:01,500 --> 00:00:01,500\nSecond',
