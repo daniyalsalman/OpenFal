@@ -196,11 +196,11 @@ export async function assets({ paint, handle, id, prefill, runner, signal, note,
   }
   async function move(event) {
     const target = folderName(new FormData(event.target).get('destination'), all)
-    await editSelected((a) => ({ ...a, folder: target }))
+    const count = await editSelected((a) => ({ ...a, folder: target }))
     selected.clear()
     selecting = false
     options.folder = target
-    note('Moved ' + ids.length + ' to ' + target)
+    note('Moved ' + count + ' to ' + target)
     show()
   }
   async function upload(e) {
