@@ -252,9 +252,13 @@ test('SRT import is undoable and a bad file leaves the edited captions intact', 
   await line.fill('Original')
   await line.press('Tab')
   const source = '1\r\n00:00:00,125 --> 00:00:01,250\r\nOne\r\n\r\n2\r\n00:00:01,250 --> 00:00:02,500\r\nTwo\r\n'
-  const upload = (text) => panel.locator('[data-srt-file]').setInputFiles({
-    name: 'sample.srt', mimeType: 'application/x-subrip', buffer: Buffer.from(text),
-  })
+  const upload = async (text) => {
+    const pending = page.waitForEvent('filechooser')
+    await panel.getByRole('button', { name: 'Import SRT' }).click()
+    await (await pending).setFiles({
+      name: 'sample.srt', mimeType: 'application/x-subrip', buffer: Buffer.from(text),
+    })
+  }
   await upload(source)
   await expect(panel.getByLabel('Caption 2')).toHaveValue('Two')
   await panel.locator('[data-undo-caption]').click()

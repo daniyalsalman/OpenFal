@@ -20,7 +20,6 @@ export function transcript(host, { runner, selection, status, action, draft, sig
    <div data-lines></div>
    <div class="mf-bars"><button data-add>Add caption</button><button data-undo-caption>Undo caption</button><button data-redo-caption>Redo caption</button></div>
    <div class="mf-bars"><button data-import-srt>Import SRT</button>
-   <input hidden type="file" data-srt-file accept=".srt" aria-label="SRT captions">
    <button data-text>Download text</button><button data-vtt>Download captions</button><button data-srt>Download SRT</button></div>
    <p>Burn captions into a new video up to a minute long. It uses the selected audio and a plain background or your silent video track. The last frame holds if needed.</p>
    <div class="mf-bars"><button data-clip>Choose video</button><button data-clear hidden>Remove video</button><small data-name></small></div>
@@ -114,7 +113,9 @@ export function transcript(host, { runner, selection, status, action, draft, sig
       ? 'Set the times the provider could not give for ' + unclear + ' of them before export.'
       : 'Review the timing before export.'))
   })
-  const picker = $('[data-srt-file]')
+  const picker = document.createElement('input')
+  picker.type = 'file'
+  picker.accept = '.srt'
   $('[data-import-srt]').onclick = () => picker.click()
   picker.onchange = () => {
     const selected = picker.files[0]
